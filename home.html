@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BuckMe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="style.css"/>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="locale/locale_EN.js"></script>
+    <script src="locale/locale_HU.js"></script>
+    <script src="locale/locale_DE.js"></script>
+    
+  </head>
+  <body>
+    <main class="phone">
+      <header class="topbar">
+        <div class="brand">buckme</div>
+        <button class="avatar" id="profileShortcut">U</button>
+      </header>
+      <section class="view active" id="homeView">
+        <p class="eyebrow" data-t="shared">Your savings</p>
+        <div id="homeGoals"></div>
+        <button class="primary home-buck" id="showBuckForm" data-t="buck">
+          Buck Yourself
+        </button>
+      </section>
+      <section class="view" id="goalsView">
+        <div class="section-top">
+          <h1 class="page-title" data-t="goals">Goals</h1>
+          <button class="secondary" id="showGoalForm" data-t="newGoal">
+            New goal
+          </button>
+        </div>
+        <form class="form-card" id="goalForm" hidden>
+          <h2 data-t="create">Create a goal</h2>
+          <label class="field"
+            ><span data-t="goalName">Goal name</span
+            ><input id="goalName" required maxlength="30" /></label
+          ><label class="field"
+            ><span data-t="target">Target amount</span
+            ><input
+              id="goalTarget"
+              required
+              type="number"
+              min="1"
+              step="0.01" /></label
+          ><label class="field"
+            ><span data-t="starting">Starting amount</span
+            ><input
+              id="goalStarting"
+              type="number"
+              min="0"
+              step="0.01"
+              value="0" /></label
+          ><label class="field"
+            ><span data-t="midpoints">Mid-points (optional)</span
+            ><input id="goalMidpoints"
+          /></label>
+          <p class="form-help" data-t="midHelp">
+            Enter amounts separated by commas.
+          </p>
+          <button class="primary" data-t="create">Create a goal</button>
+        </form>
+        <div id="goalsList"></div>
+      </section>
+      <section class="view" id="activityView">
+        <h1 class="page-title" data-t="activity">Activity</h1>
+        <div class="form-card" id="activityList"></div>
+      </section>
+      <section class="view" id="profileView">
+        <div class="profile-card" id="profileCard">
+          <button class="profile-avatar" id="pfpButton">
+            <span id="profileInitial">U</span
+            ><span class="pfp-pencil">✎</span></button
+          ><input id="pfpInput" type="file" accept="image/*" hidden />
+          <h2 id="profileName">Your name</h2>
+          <p data-t="pfpHelp">
+            Tap your profile picture to upload a custom one.
+          </p>
+          <button class="secondary" id="editProfile" data-t="editProfile">
+            Edit profile
+          </button>
+          <div class="stats">
+            <div class="stat">
+              <b id="totalCost">$0</b
+              ><span data-t="cost">Cost of all transactions</span>
+            </div>
+            <div class="stat">
+              <b id="goalsReached">0</b
+              ><span data-t="reached">Goals reached</span>
+            </div>
+            <div class="stat">
+              <b id="goalsMade">0</b><span data-t="made">Goals made</span>
+            </div>
+            <div class="stat">
+              <b id="activeGoals">0</b><span data-t="active">Active goals</span>
+            </div>
+          </div>
+        </div>
+        <section class="settings">
+          <h2 data-t="settings">Settings</h2>
+          <div class="settings-row">
+            <label for="currency" data-t="currency">Currency</label
+            ><select id="currency">
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="HUF">HUF (Ft)</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <span data-t="format">Currency format</span
+            ><button class="secondary" id="currencyFormat">EUR</button>
+          </div>
+          <div class="settings-row">
+            <span data-t="dark">Dark mode</span
+            ><button class="switch" id="darkMode" type="button"></button>
+          </div>
+          <div class="settings-actions">
+            <button class="secondary" id="changeLanguage" data-t="language">
+              Change language</button
+            ><button
+              class="secondary"
+              id="clearTransactions"
+              data-t="clearTransactions"
+            >
+              Clear transaction history</button
+            ><button class="danger" id="clearStats" data-t="clearStats">
+              Clear stats
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="home" data-t="home">
+        <img src="assets/house.svg" alt="" /><span>Home</span></button
+      ><button class="nav-item" data-view="goals" data-t="goals">
+        <img src="assets/tabler-target-arrow-icon.svg" alt="" /><span
+          >Goals</span
+        ></button
+      ><button class="nav-item" data-view="activity" data-t="activity">
+        <img src="assets/arrow-left-right.svg" alt="" /><span
+          >Activity</span
+        ></button
+      ><button class="nav-item" data-view="profile" data-t="profile">
+        <img src="assets/user-round.svg" alt="" /><span>Profile</span>
+      </button>
+    </nav>
+    <div class="overlay" id="buckOverlay" hidden>
+      <form class="modal" id="buckForm">
+        <h2 data-t="buck">Buck Yourself</h2>
+        <p data-t="chooseGoal">Choose where to add your money.</p>
+        <label class="field"
+          ><span data-t="goal">Goal</span
+          ><select id="buckGoal" required></select></label
+        ><label class="field"
+          ><span data-t="amount">Amount</span
+          ><input id="buckAmount" type="number" min="0.01" step="0.01" required
+        /></label>
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="secondary"
+            id="cancelBuck"
+            data-t="cancel"
+          >
+            Cancel</button
+          ><button class="primary" data-t="add">Add money</button>
+        </div>
+      </form>
+    </div>
+    <div class="overlay" id="deleteOverlay" hidden>
+      <section class="modal">
+        <h2 data-t="removeGoal">Remove this goal?</h2>
+        <p id="deleteMessage"></p>
+        <div class="modal-actions">
+          <button class="secondary" id="cancelDelete" data-t="keep">
+            Keep goal</button
+          ><button class="danger" id="confirmDelete" data-t="remove">
+            Remove
+          </button>
+        </div>
+      </section>
+    </div>
+    <div class="overlay" id="editGoalOverlay" hidden>
+      <form class="modal" id="editGoalForm">
+        <h2 data-t="editGoal">Edit goal</h2>
+        <label class="field"
+          ><span data-t="goalName">Goal name</span
+          ><input id="editGoalName" required maxlength="30" /></label
+        ><label class="field"
+          ><span data-t="target">Target amount</span
+          ><input
+            id="editGoalTarget"
+            required
+            type="number"
+            min="1"
+            step="0.01" /></label
+        ><label class="field"
+          ><span data-t="midpoints">Mid-points (optional)</span
+          ><input id="editGoalMidpoints"
+        /></label>
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="secondary"
+            id="cancelEditGoal"
+            data-t="cancel"
+          >
+            Cancel</button
+          ><button class="primary" data-t="save">Save</button>
+        </div>
+      </form>
+    </div>
+    <script src="scripts.js"></script>
+  </body>
+</html>
